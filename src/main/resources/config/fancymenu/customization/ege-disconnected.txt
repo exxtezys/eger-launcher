@@ -284,7 +284,7 @@ element {
   source = СВЯЗЬ ПОТЕРЯНА
   source_mode = direct
   shadow = true
-  scale = 0.72
+  scale = 0.64
   base_color = #8B2E22
   text_border = 0
   line_spacing = 1
@@ -306,7 +306,7 @@ element {
   anchor_point = top-left
   x = 14
   y = 42
-  width = 160
+  width = 128
   height = 10
   stretch_x = false
   stretch_y = false
@@ -350,8 +350,8 @@ element {
   source = КАНАЛ РАЗОРВАН
   source_mode = direct
   shadow = false
-  scale = 0.45
-  base_color = #A89878
+  scale = 0.50
+  base_color = #8A7860
   text_border = 0
   line_spacing = 1
   enable_scrolling = false
@@ -370,9 +370,9 @@ element {
   auto_sizing = false
   sticky_anchor = false
   anchor_point = top-left
-  x = 120
-  y = 42
-  width = 130
+  x = 140
+  y = 43
+  width = 106
   height = 8
   stretch_x = false
   stretch_y = false
@@ -392,7 +392,7 @@ element {
   corner_radius_top_right = 4
   corner_radius_bottom_left = 4
   corner_radius_bottom_right = 4
-  base_opacity = 0.75
+  base_opacity = 0.90
   appearance_delay = no_delay
   appearance_delay_seconds = 1.0
   fade_in_v2 = no_fading
@@ -504,9 +504,9 @@ element {
 element {
   source = © 1944 Опытная дегустационная станция · Архив НКПП
   source_mode = direct
-  shadow = false
-  scale = 0.45
-  base_color = #A89878
+  shadow = true
+  scale = 0.50
+  base_color = #D8C49A
   text_border = 0
   line_spacing = 1
   enable_scrolling = false

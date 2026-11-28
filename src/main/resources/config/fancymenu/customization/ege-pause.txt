@@ -306,7 +306,7 @@ element {
   corner_radius_top_right = 6
   corner_radius_bottom_left = 6
   corner_radius_bottom_right = 6
-  base_opacity = 0.34
+  base_opacity = 0.80
   appearance_delay = no_delay
   appearance_delay_seconds = 1.0
   fade_in_v2 = no_fading
@@ -334,7 +334,7 @@ element {
   fade_in_speed = 1.0
   fade_out = no_fading
   fade_out_speed = 1.0
-  base_opacity = 0.06
+  base_opacity = 0.08
   auto_sizing = false
   auto_sizing_base_screen_width = 1920
   auto_sizing_base_screen_height = 1080
@@ -362,34 +362,7 @@ element {
   corner_radius_top_right = 6
   corner_radius_bottom_left = 6
   corner_radius_bottom_right = 6
-  base_opacity = 0.14
-  appearance_delay = no_delay
-  appearance_delay_seconds = 1.0
-  fade_in_v2 = no_fading
-  fade_in_speed = 1.0
-  fade_out = no_fading
-  fade_out_speed = 1.0
-  auto_sizing = false
-  sticky_anchor = false
-  stretch_x = false
-  stretch_y = false
-  stay_on_screen = true
-}
-
-element {
-  element_type = shape
-  instance_identifier = panel_btn_scrim
-  x = 284
-  y = 108
-  width = 129
-  height = 110
-  anchor_point = top-left
-  color = #1A1410
-  corner_radius_top_left = 4
-  corner_radius_top_right = 4
-  corner_radius_bottom_left = 4
-  corner_radius_bottom_right = 4
-  base_opacity = 0.16
+  base_opacity = 0.10
   appearance_delay = no_delay
   appearance_delay_seconds = 1.0
   fade_in_v2 = no_fading
@@ -681,7 +654,7 @@ element {
   source_mode = direct
   shadow = false
   scale = 0.52
-  base_color = #A89878
+  base_color = #8A7860
   text_border = 0
   line_spacing = 1
   enable_scrolling = false
@@ -833,7 +806,7 @@ element {
   source = Дегустация временно приостановлена
   source_mode = direct
   shadow = false
-  scale = 0.58
+  scale = 0.62
   base_color = #211812
   text_border = 0
   line_spacing = 1
@@ -893,7 +866,7 @@ element {
   source = Материалы партии сохранены на столе
   source_mode = direct
   shadow = false
-  scale = 0.58
+  scale = 0.62
   base_color = #211812
   text_border = 0
   line_spacing = 1
@@ -953,7 +926,7 @@ element {
   source = Возобновите при готовности
   source_mode = direct
   shadow = false
-  scale = 0.58
+  scale = 0.62
   base_color = #211812
   text_border = 0
   line_spacing = 1
@@ -1138,9 +1111,9 @@ element {
 element {
   source = ПАНЕЛЬ УПРАВЛЕНИЯ
   source_mode = direct
-  shadow = false
-  scale = 0.50
-  base_color = #8A7860
+  shadow = true
+  scale = 0.52
+  base_color = #1A1410
   text_border = 0
   line_spacing = 1
   enable_scrolling = false
@@ -1181,7 +1154,7 @@ element {
   corner_radius_top_right = 0
   corner_radius_bottom_left = 0
   corner_radius_bottom_right = 0
-  base_opacity = 0.30
+  base_opacity = 0.35
   appearance_delay = no_delay
   appearance_delay_seconds = 1.0
   fade_in_v2 = no_fading
@@ -1198,8 +1171,8 @@ element {
 element {
   source = Ф-03
   source_mode = direct
-  shadow = false
-  scale = 0.50
+  shadow = true
+  scale = 0.55
   base_color = #8A7248
   text_border = 0
   line_spacing = 1
@@ -1221,6 +1194,66 @@ element {
   anchor_point = top-left
   x = 286
   y = 34
+  width = 125
+  height = 8
+  stretch_x = false
+  stretch_y = false
+  stay_on_screen = true
+}
+
+element {
+  element_type = shape
+  instance_identifier = panel_rule
+  x = 286
+  y = 48
+  width = 125
+  height = 1
+  anchor_point = top-left
+  color = #8A7248
+  corner_radius_top_left = 0
+  corner_radius_top_right = 0
+  corner_radius_bottom_left = 0
+  corner_radius_bottom_right = 0
+  base_opacity = 0.25
+  appearance_delay = no_delay
+  appearance_delay_seconds = 1.0
+  fade_in_v2 = no_fading
+  fade_in_speed = 1.0
+  fade_out = no_fading
+  fade_out_speed = 1.0
+  auto_sizing = false
+  sticky_anchor = false
+  stretch_x = false
+  stretch_y = false
+  stay_on_screen = true
+}
+
+element {
+  source = СЕКТОР 7 · АРХИВ 1939
+  source_mode = direct
+  shadow = false
+  scale = 0.42
+  base_color = #8A7860
+  text_border = 0
+  line_spacing = 1
+  enable_scrolling = false
+  auto_line_wrapping = true
+  remove_html_breaks = true
+  parse_markdown = false
+  element_type = text_v2
+  instance_identifier = panel_note
+  appearance_delay = no_delay
+  appearance_delay_seconds = 1.0
+  fade_in_v2 = fadein
+  fade_in_speed = 1.0
+  fade_out = no_fading
+  fade_out_speed = 1.0
+  base_opacity = 1.0
+  auto_sizing = false
+  sticky_anchor = false
+  anchor_point = top-left
+  x = 286
+  y = 52
   width = 125
   height = 8
   stretch_x = false
@@ -1366,9 +1399,9 @@ vanilla_button {
 element {
   source = © 1944 Опытная дегустационная станция · Архив НКПП
   source_mode = direct
-  shadow = false
-  scale = 0.45
-  base_color = #A89878
+  shadow = true
+  scale = 0.50
+  base_color = #D8C49A
   text_border = 0
   line_spacing = 1
   enable_scrolling = false

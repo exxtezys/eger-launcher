@@ -22,6 +22,7 @@ GOLD = "#C9A96E"
 GOLD_D = "#8A7248"
 MUTED = "#8A7860"
 MUTED_L = "#A89878"
+FOOTER_C = "#D8C49A"
 DARK = "#1A1410"
 BRASS = "#B8965A"
 WHITE = "#F5EBD3"
@@ -266,14 +267,14 @@ def build_screen(name, ident, headline, subhead, form_no, status, body_lines, no
         b += text("title", TITLE, 14, 12, 120, 20, "top-left", ACCENT, 1.2, True, "fadein")
         b += shape("rule_a", ACCENT, 14, 30, 48, 1, opacity=0.9)
         b += text("subtitle", SUBTITLE, 14, 33, 230, 8, "top-left", MUTED, 0.45, False, "fadein")
-        b += text("headline", headline, 14, 42, 160, 10, "top-left", ACCENT, 0.72, True, "fadein")
+        b += text("headline", headline, 14, 42, 128, 10, "top-left", ACCENT, 0.64, True, "fadein")
         b += text("form_no", form_no, 210, 12, 40, 8, "top-left", GOLD_D, 0.50, False, "no_fading")
-        b += text("status", status, 120, 42, 130, 8, "top-left", MUTED_L, 0.45, False, "fadein")
-        b += shape("badge", CREAM_D, 340, 8, 80, 24, radius=4, opacity=0.75)
+        b += text("status", status, 140, 43, 106, 8, "top-left", MUTED, 0.50, False, "fadein")
+        b += shape("badge", CREAM_D, 340, 8, 80, 24, radius=4, opacity=0.90)
         b += image("badge_tex", "paper_dark.png", 340, 8, 80, 24, opacity=0.15)
         b += text("badge_t", "НКПП", 346, 12, 68, 8, "top-left", ACCENT, 0.55, True, "no_fading")
         b += text("badge_s", "1939", 346, 20, 68, 8, "top-left", MUTED, 0.45, False, "no_fading")
-        b += text("footer", FOOTER, 0, -10, 427, 8, "bottom-centered", MUTED_L, 0.45, False, "no_fading")
+        b += text("footer", FOOTER, 0, -10, 427, 8, "bottom-centered", FOOTER_C, 0.50, True, "no_fading")
         return layout(ident, b)
 
     b += shape("paper_shadow", PAPER_SHADOW, 12, 12, 266, 218, radius=6, opacity=0.55)
@@ -286,10 +287,9 @@ def build_screen(name, ident, headline, subhead, form_no, status, body_lines, no
     b += image("brass_paper", "brass_strip.png", 10, 10, 266, 4, opacity=0.55)
 
     b += shape("table_shadow", DARK, 282, 12, 135, 218, radius=6, opacity=0.28)
-    b += shape("table", CREAM_D, 280, 10, 137, 218, radius=6, opacity=0.34)
-    b += image("table_tex", "paper_dark.png", 280, 10, 137, 218, opacity=0.06)
-    b += shape("table_tint", DARK, 280, 10, 137, 218, radius=6, opacity=0.14)
-    b += shape("panel_btn_scrim", DARK, 284, 108, 129, 110, radius=4, opacity=0.16)
+    b += shape("table", CREAM_D, 280, 10, 137, 218, radius=6, opacity=0.80)
+    b += image("table_tex", "paper_dark.png", 280, 10, 137, 218, opacity=0.08)
+    b += shape("table_tint", DARK, 280, 10, 137, 218, radius=6, opacity=0.10)
     b += image("brass_top", "brass_strip.png", 280, 10, 137, 6, opacity=0.95)
     b += image("brass_bot", "brass_strip.png", 280, 222, 137, 6, opacity=0.95)
 
@@ -302,7 +302,7 @@ def build_screen(name, ident, headline, subhead, form_no, status, body_lines, no
     b += text("subtitle", SUBTITLE, 18, 50, 210, 10, "top-left", MUTED, 0.55, False, "fadein")
 
     b += text("form_no", form_no, 18, 64, 40, 10, "top-left", GOLD_D, 0.60, False, "fadein")
-    b += text("status", status, 52, 64, 170, 10, "top-left", MUTED_L, 0.52, False, "fadein")
+    b += text("status", status, 52, 64, 170, 10, "top-left", MUTED, 0.52, False, "fadein")
     b += shape("sep", GOLD_D, 18, 74, 244, 1, opacity=0.35)
 
     b += text("headline", headline, 18, 80, 240, 14, "top-left", ACCENT, 1.0, True, "fadein")
@@ -311,16 +311,18 @@ def build_screen(name, ident, headline, subhead, form_no, status, body_lines, no
     for i, line in enumerate(body_lines[:4]):
         yy = 112 + i * 13
         b += shape(f"bullet_{i}", ACCENT, 18, yy + 3, 2, 2, radius=1, opacity=0.55)
-        b += text(f"body_{i}", line, 24, yy, 230, 10, "top-left", INK, 0.58, False, "fadein")
+        b += text(f"body_{i}", line, 24, yy, 230, 10, "top-left", INK, 0.62, False, "fadein")
     b += shape("sig_line", GOLD_D, 18, 196, 90, 1, opacity=0.35)
     b += text("sig_label", "Подпись ответственного", 18, 198, 120, 8, "top-left", MUTED_L, 0.45, False, "no_fading")
     b += shape("date_line", GOLD_D, 160, 196, 60, 1, opacity=0.35)
     b += text("date_label", "Дата", 160, 198, 40, 8, "top-left", MUTED_L, 0.45, False, "no_fading")
     b += text("sheet", "Лист 1 / 1", 230, 198, 40, 8, "top-left", MUTED_L, 0.42, False, "no_fading")
 
-    b += text("panel_label", "ПАНЕЛЬ УПРАВЛЕНИЯ", 286, 20, 125, 10, "top-left", MUTED, 0.50, False, "fadein")
-    b += shape("panel_sep", GOLD_D, 286, 30, 125, 1, opacity=0.30)
-    b += text("panel_form", form_no, 286, 34, 125, 8, "top-left", GOLD_D, 0.50, False, "no_fading")
+    b += text("panel_label", "ПАНЕЛЬ УПРАВЛЕНИЯ", 286, 20, 125, 10, "top-left", DARK, 0.52, True, "fadein")
+    b += shape("panel_sep", GOLD_D, 286, 30, 125, 1, opacity=0.35)
+    b += text("panel_form", form_no, 286, 34, 125, 8, "top-left", GOLD_D, 0.55, True, "no_fading")
+    b += shape("panel_rule", GOLD_D, 286, 48, 125, 1, opacity=0.25)
+    b += text("panel_note", "СЕКТОР 7 · АРХИВ 1939", 286, 52, 125, 8, "top-left", MUTED, 0.42, False, "fadein")
 
     if buttons:
         btn_w, btn_h, gap = 121, 20, 4
@@ -337,7 +339,7 @@ def build_screen(name, ident, headline, subhead, form_no, status, body_lines, no
             b += text(f"note_{i}", nl, 286, ny + i * 11, 125, 10, "top-left", MUTED, 0.58, False, "fadein")
         b += shape("note_rule", GOLD_D, 286, 162, 40, 1, opacity=0.35)
 
-    b += text("footer", FOOTER, 0, -10, 427, 8, "bottom-centered", MUTED_L, 0.45, False, "no_fading")
+    b += text("footer", FOOTER, 0, -10, 427, 8, "bottom-centered", FOOTER_C, 0.50, True, "no_fading")
     for idx, (rx, ry) in enumerate([(12, 12), (270, 12), (12, 222), (270, 222)]):
         b += shape(f"rivet_{idx}", BRASS, rx, ry, 4, 4, radius=2, opacity=0.75)
 
