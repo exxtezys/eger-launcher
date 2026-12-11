@@ -1,6 +1,6 @@
 # Егерь — лаунчер
 
-Лаунчер Minecraft 1.21.1 + NeoForge для фронтового сервера `khorn.tralala.club`.
+Лаунчер Minecraft 1.21.1 + NeoForge для фронтового сервера `br18.joinserver.xyz:25568`.
 
 ## Для игроков
 

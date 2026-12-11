@@ -35,7 +35,7 @@ public final class LauncherApp {
     private static final Pattern NICK = Pattern.compile("[A-Za-z0-9_]{3,16}");
     private static final Pattern RESOURCE_PACKS = Pattern.compile("(?m)^resourcePacks:\\[(.*?)\\]$");
     private static final int CARD_W = 340;
-    static final String VERSION = "0.4.0";
+    static final String VERSION = "0.4.1";
     private static final String[][] STEPS = {
             {"java", "Java 21"},
             {"game", "Minecraft"},
