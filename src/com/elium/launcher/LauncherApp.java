@@ -624,11 +624,7 @@ public final class LauncherApp {
             String modpackUrl = modpackField.getText().trim();
             String jvm = jvmField.getText().trim();
             String host = serverHostField.getText().trim();
-            int port = cfg.serverPort;
-            try {
-                String portText = serverPortField.getText().trim();
-                if (!portText.isBlank()) port = Integer.parseInt(portText);
-            } catch (NumberFormatException ignored) {}
+            String port = host.isBlank() ? "" : serverPortField.getText().trim();
             try {
                 cfg.saveUserSettings(nickField.getText().trim(), ramMb, autoConnect, threads, update, modpackUrl, jvm,
                         style, logs, host, port);

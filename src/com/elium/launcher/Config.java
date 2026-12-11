@@ -133,18 +133,22 @@ public final class Config {
     public int serverPortOverride() { return intProp("serverPortOverride", serverPort, 1, 65535); }
 
     public int effectiveServerPort() {
+        // Порт-переопределение имеет смысл только вместе с хостом. Старые версии
+        // лаунчера сохраняли порт по умолчанию как override — игнорируем его.
+        if (serverHostOverride().isBlank()) return serverPort;
         String v = user.getProperty("serverPortOverride", "").trim();
         return v.isBlank() ? serverPort : serverPortOverride();
     }
 
     public void saveUser(String nick, int ram, boolean autoConnect) throws IOException {
+        String port = serverHostOverride().isBlank() ? "" : user.getProperty("serverPortOverride", "").trim();
         saveUserSettings(nick, ram, autoConnect, maxDownloads(), autoUpdate(), modpackUrlOverride(),
-                extraJvmArgs(), uiStyle(), keepLogs(), serverHostOverride(), serverPortOverride());
+                extraJvmArgs(), uiStyle(), keepLogs(), serverHostOverride(), port);
     }
 
     public void saveUserSettings(String nick, int ram, boolean autoConnect, int maxDownloads, boolean autoUpdate,
                                  String modpackUrlOverride, String extraJvmArgs, String uiStyle, boolean keepLogs,
-                                 String serverHostOverride, int serverPortOverride) throws IOException {
+                                 String serverHostOverride, String serverPortOverride) throws IOException {
         user.setProperty("nick", nick == null ? "" : nick);
         user.setProperty("ram", Integer.toString(ram));
         user.setProperty("autoConnect", Boolean.toString(autoConnect));
@@ -155,7 +159,7 @@ public final class Config {
         user.setProperty("uiStyle", uiStyle == null || uiStyle.isBlank() ? "hand" : uiStyle.trim());
         user.setProperty("keepLogs", Boolean.toString(keepLogs));
         user.setProperty("serverHostOverride", serverHostOverride == null ? "" : serverHostOverride.trim());
-        user.setProperty("serverPortOverride", Integer.toString(serverPortOverride));
+        user.setProperty("serverPortOverride", serverPortOverride == null ? "" : serverPortOverride.trim());
         try (Writer w = Files.newBufferedWriter(userFile, StandardCharsets.UTF_8)) {
             user.store(w, projectName + " launcher");
         }
