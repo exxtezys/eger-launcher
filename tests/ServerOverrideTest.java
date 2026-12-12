@@ -15,8 +15,8 @@ public final class ServerOverrideTest {
         // Так выглядит файл после сохранения настроек старым лаунчером.
         Files.writeString(user, "serverHostOverride=\nserverPortOverride=25565\n");
         Config legacy = new Config();
-        require("br18.joinserver.xyz".equals(legacy.effectiveServerHost()), "default host");
-        require(legacy.effectiveServerPort() == 25568, "legacy port override ignored without host");
+        require("148.253.208.49".equals(legacy.effectiveServerHost()), "default host");
+        require(legacy.effectiveServerPort() == 25569, "legacy port override ignored without host");
 
         Files.writeString(user, "serverHostOverride=example.org\nserverPortOverride=25570\n");
         Config custom = new Config();
@@ -25,7 +25,7 @@ public final class ServerOverrideTest {
 
         Files.writeString(user, "serverHostOverride=example.org\nserverPortOverride=\n");
         Config defaultPort = new Config();
-        require(defaultPort.effectiveServerPort() == 25568, "blank port uses default");
+        require(defaultPort.effectiveServerPort() == 25569, "blank port uses default");
 
         System.out.println("OK ServerOverrideTest");
     }
